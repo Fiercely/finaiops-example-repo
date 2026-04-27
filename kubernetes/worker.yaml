@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: finops-example
+  labels:
+    app: worker
+    app.kubernetes.io/part-of: finops-example
+    focus.cost-center: ENG-001
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+        app.kubernetes.io/part-of: finops-example
+        focus.workload: worker
+    spec:
+      containers:
+        - name: worker
+          image: finops-example/worker:latest
+          env:
+            - name: RUST_LOG
+              value: info
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+          resources:
+            requests:
+              cpu: 200m
+              memory: 192Mi
+            limits:
+              cpu: 750m
+              memory: 384Mi

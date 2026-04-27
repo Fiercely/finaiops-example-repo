@@ -1,0 +1,31 @@
+aws_region         = "us-east-1"
+deployment_target  = "ecs"
+project_name       = "finops-example"
+environment        = "dev"
+owner              = "platform"
+cost_center        = "ENG-001"
+business_unit      = "product"
+
+services = {
+  api = {
+    image         = "123456789012.dkr.ecr.us-east-1.amazonaws.com/api:latest"
+    cpu           = 512
+    memory        = 1024
+    desired_count = 2
+    port          = 8000
+  }
+  worker = {
+    image         = "123456789012.dkr.ecr.us-east-1.amazonaws.com/worker:latest"
+    cpu           = 256
+    memory        = 512
+    desired_count = 1
+    port          = 8081
+  }
+  web = {
+    image         = "123456789012.dkr.ecr.us-east-1.amazonaws.com/web:latest"
+    cpu           = 256
+    memory        = 512
+    desired_count = 2
+    port          = 80
+  }
+}

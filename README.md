@@ -1,16 +1,19 @@
 # Example Repo All
 
-This folder is a self-contained reference repository for the FinAIOps stack. It includes multiple deployment targets (Compose, Kubernetes, and AWS via Terraform), an example CI pipeline, and lightweight Rust services you can use as placeholders for cost and scaling experiments.
+This folder is a self-contained reference repository for the FinAIOps app. It includes multiple IaC deployments and targets (Compose, Kubernetes, and AWS via Terraform), and an example CI pipeline that also does deployments.
+As currently AI is also an integral part of any service or stack, we also include AI deployment patterns (mainly inference service models - LLMs, vision systems, whisper, etc - but, eventually, also agentic support systems such as RAG, MCP servers and A2A gateways)
+
+TODO: Check the AI deployment
+TODO: check<!-- and lightweight Rust services you can use as placeholders for cost and scaling experiments. -->
 
 ## Overview
 
-- `compose-stack/docker-compose.yml` defines a multi-service stack (`web`, `api`, `worker`, `postgres`, `redis`) with CPU and memory limits/reservations for local resource-shape testing.
-- `compose-stack/hpa-example.yaml` provides an HPA example that mirrors Kubernetes runtime autoscaling behavior.
+- `compose-stack/docker-compose.yml` defines a multi-service stack (`web`, `api`, `worker`, `postgres`, `redis`) with CPU and memory limits/reservations.
+- `kubernetes/` provides a second deployment target with namespace, services, deployments, requests/limits, and HPAs.
 - `terraform/` contains conditional AWS infrastructure paths:
   - Creates ECS resources per service when `var.deployment_target = "ecs"`.
   - Creates EC2 launch templates and autoscaling groups per service when `var.deployment_target = "ec2"`.
   - Applies FinOps/FOCUS-friendly tags to support downstream allocation and reporting.
-- `kubernetes/` provides a second deployment target with namespace, services, deployments, requests/limits, and HPAs.
 - `.gitlab-ci.yml` includes a simple pipeline with validation and deploy jobs for Kubernetes and Terraform (ECS path) so teams can extend jobs and add environment-specific tasks.
 - `services/` includes minimal Rust workloads (`api`, `worker`) used by Compose and suitable as a base for app-specific logic and load patterns.
 
